@@ -28,7 +28,8 @@ struct OptionalParser<Option<Res>, Slice, Err, Wrapper<Parser>>
 };
 
 template<typename Res, slice Slice, typename Err, template <typename, typename, typename, typename> typename Parser, typename Other>
-    OptionalParser<Option<Res>, Slice, Err, Wrapper<Parser<Res, Slice, Err, Other>>> optional(Parser<Res, Slice, Err, Other> parser)
+    requires parser<Parser<Res, Slice, Err, Other>, Res, Slice, Err>
+OptionalParser<Option<Res>, Slice, Err, Wrapper<Parser<Res, Slice, Err, Other>>> optional(Parser<Res, Slice, Err, Other> parser)
 {
     return OptionalParser<Option<Res>, Slice, Err, Wrapper<Parser<Res, Slice, Err, Other>>>(parser);
 }
@@ -57,7 +58,8 @@ struct OptionalOrValueParser<Res, Slice, Err, Wrapper<Parser>>
 };
 
 template<typename Res, slice Slice, typename Err, template <typename, typename, typename, typename> typename Parser, typename Other>
-    OptionalOrValueParser<Res, Slice, Err, Wrapper<Parser<Res, Slice, Err, Other>>> optional_or_value(Parser<Res, Slice, Err, Other> parser, Res value)
+    requires parser<Parser<Res, Slice, Err, Other>, Res, Slice, Err>
+OptionalOrValueParser<Res, Slice, Err, Wrapper<Parser<Res, Slice, Err, Other>>> optional_or_value(Parser<Res, Slice, Err, Other> parser, Res value)
 {
     return OptionalOrValueParser<Res, Slice, Err, Wrapper<Parser<Res, Slice, Err, Other>>>(parser, value);
 }
